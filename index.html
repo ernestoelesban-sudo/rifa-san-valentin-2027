@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://formsubmit.co; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rifa SV27">
+  <meta name="format-detection" content="telephone=no">
+  <title>Rifa San Valentín 2027 - Edición iPhone iOS (Bento v9)</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-muted: #F8FAFC;
+      --ink: #0F172A;
+      --ink-muted: #475569;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+      --accent: #B45309;
+      --accent-bright: #D97706;
+      --accent-soft: #FEF3C7;
+      --brand: #0F172A;
+      --ok: #047857;
+      --ok-soft: #ECFDF5;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+      --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(5.4rem + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-mono { font-family: var(--font-mono); }
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Superficies Bento */
+    .bento-card {
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    .bento-dark {
+      background-color: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid #1E293B;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.35);
+    }
+
+    .bento-amber {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 1px solid #F59E0B;
+      border-radius: 1.25rem;
+    }
+
+    /* App Bar */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(241, 245, 249, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .app-header-inner {
+      max-width: 32rem;
+      margin: 0 auto;
+      padding: 0 1rem;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-badge {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 0.75rem;
+      background-color: var(--brand);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      display: block;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.875rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 700;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ok);
+    }
+
+    .offline-pill.is-offline {
+      background-color: var(--accent-soft);
+      border-color: #F59E0B;
+      color: var(--ink);
+    }
+
+    .dot-status {
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 999px;
+      background-color: currentColor;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      flex: 1;
+      max-width: 32rem;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    section {
+      scroll-margin-top: 4.25rem;
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.625rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .eyebrow-amber {
+      color: #FCD34D;
+    }
+
+    .h1-hero {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .h2-section {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    /* Botones tactiles >= 44px (Apple HIG) */
+    button, .btn-link {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--brand);
+      background-color: var(--brand);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 100ms ease, background-color 120ms ease;
+    }
+
+    .btn-primary:active:not(:disabled) { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface-muted);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 100ms ease;
+    }
+
+    .btn-secondary:active:not(:disabled) { transform: scale(0.97); }
+
+    .btn-amber {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.75rem;
+      border: 1px solid #F59E0B;
+      background-color: var(--accent-soft);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-chip {
+      min-height: 2.25rem;
+      padding: 0.375rem 0.65rem;
+      border-radius: 0.625rem;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .btn-chip-dark {
+      background-color: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .btn-chip-danger {
+      background-color: var(--danger-soft);
+      border-color: rgba(185, 28, 28, 0.3);
+      color: var(--danger);
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    /* Inputs */
+    .field-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 1rem;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .field-input-muted {
+      background-color: var(--surface-muted);
+      font-size: 1rem;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Boletos */
+    .ticket-btn {
+      min-height: 2.75rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      transition: transform 100ms ease, background-color 100ms ease, border-color 100ms ease;
+    }
+
+    .ticket-btn:not(:disabled):active { transform: scale(0.95); }
+
+    .ticket-btn.is-selected {
+      background-color: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+
+    .ticket-btn.is-sold {
+      background-color: #E2E8F0;
+      border-color: #CBD5E1;
+      color: #475569;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    /* Filter tabs */
+    .filter-bar {
+      background-color: var(--canvas);
+      padding: 0.25rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line);
+    }
+
+    .filter-btn {
+      min-height: 2.25rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: transparent;
+      color: var(--ink-muted);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 32rem;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      height: 3.5rem;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.125rem;
+      text-decoration: none;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      min-height: 2.75rem;
+    }
+
+    .nav-item.is-active {
+      color: var(--ink);
+    }
+
+    .nav-item.is-active .nav-num {
+      color: var(--accent);
+    }
+
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 1rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.is-top {
+      align-items: flex-start;
+      padding-top: 4rem;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed;
+      bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      background-color: var(--brand);
+      color: #FFFFFF;
+      padding: 0.625rem 1rem;
+      border-radius: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.3);
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .print-only { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      :root { color-scheme: light !important; }
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        padding-bottom: 0 !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .bento-card, .bento-dark, .bento-amber, .print-section {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: 1px solid #000000 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      @page { margin: 1.2cm; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- App Bar iPhone / iOS -->
+  <header class="app-header no-print">
+    <div class="app-header-inner">
+      <a href="#inicio" class="brand-link">
+        <span class="brand-badge">SV</span>
+        <div>
+          <span class="brand-title">Rifa San Valentín</span>
+          <span class="brand-sub">14 Feb 2027 · iPhone / iOS</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <span id="net-status-pill" class="offline-pill" role="status" aria-live="polite">
+          <span class="dot-status"></span>
+          <span id="net-status-text">En línea</span>
+        </span>
+        <button id="btn-open-palette" type="button" class="btn-chip" aria-label="Abrir menú de comandos">Menú</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Banner Global Error Boundary -->
+    <div id="global-error-banner" class="hidden bento-card no-print" style="border-color: rgba(185,28,28,0.4); background: var(--danger-soft); padding: 0.875rem;" role="alert">
+      <div style="font-size: 0.75rem; color: var(--danger); margin-bottom: 0.5rem;">
+        <strong style="display: block; font-weight: 700;">Aviso de resiliencia</strong>
+        <span id="global-error-text">Se detectó un incidente inesperado en la aplicación.</span>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <button id="btn-copy-diag" type="button" class="btn-chip" style="color: var(--danger); border-color: rgba(185,28,28,0.3);">Copiar diagnóstico</button>
+        <button id="btn-dismiss-error" type="button" class="btn-chip" style="background: var(--danger); color: #FFF; border-color: var(--danger);">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- Sección 1: Inicio -->
+    <section id="inicio" class="section-stack">
+      <div class="bento-card" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.65rem; border-radius: 999px; background: var(--ok-soft); border: 1px solid rgba(4,120,87,0.25); color: var(--ok); font-size: 0.68rem; font-family: var(--font-mono); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; align-self: flex-start;">
+          <span class="dot-status"></span>
+          Sorteo Oficial · 14 Feb 2027
+        </div>
+        <h1 class="h1-hero">
+          Rifa Especial <span style="color: var(--accent);">San Valentín</span>
+        </h1>
+        <p style="margin: 0; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.5;">
+          Selecciona tus boletos (001-100), registra tus datos y genera tu folio. Cada compra se guarda localmente en tu iPhone y se notifica a <strong style="color: var(--ink);">ernestoelesban@gmail.com</strong>.
+        </p>
+        <div class="grid-2 no-print" style="padding-top: 0.25rem;">
+          <a href="#boletos" class="btn-primary">Elegir Boletos</a>
+          <a href="#ruleta" class="btn-secondary">Ir a Ruleta</a>
+        </div>
+      </div>
+
+      <!-- Cuenta Regresiva -->
+      <div class="bento-dark" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <span class="eyebrow eyebrow-amber">Cuenta Regresiva</span>
+          <span class="font-mono" style="font-size: 0.65rem; padding: 0.2rem 0.5rem; border-radius: 0.5rem; background: #1E293B; color: #E2E8F0;">14 Feb · 20:00 h</span>
+        </div>
+        <div class="grid-4" style="text-align: center;" role="timer" aria-live="off">
+          <div style="background: rgba(30,41,59,0.85); border-radius: 0.75rem; padding: 0.5rem 0.25rem; border: 1px solid #334155;">
+            <span id="cd-days" class="font-mono tabular-nums" style="display: block; font-size: 1.25rem; font-weight: 700; color: #FFF;">--</span>
+            <span style="display: block; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.08em; color: #CBD5E1;">Días</span>
+          </div>
+          <div style="background: rgba(30,41,59,0.85); border-radius: 0.75rem; padding: 0.5rem 0.25rem; border: 1px solid #334155;">
+            <span id="cd-hours" class="font-mono tabular-nums" style="display: block; font-size: 1.25rem; font-weight: 700; color: #FFF;">--</span>
+            <span style="display: block; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.08em; color: #CBD5E1;">Hrs</span>
+          </div>
+          <div style="background: rgba(30,41,59,0.85); border-radius: 0.75rem; padding: 0.5rem 0.25rem; border: 1px solid #334155;">
+            <span id="cd-minutes" class="font-mono tabular-nums" style="display: block; font-size: 1.25rem; font-weight: 700; color: #FFF;">--</span>
+            <span style="display: block; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.08em; color: #CBD5E1;">Min</span>
+          </div>
+          <div style="background: rgba(30,41,59,0.85); border-radius: 0.75rem; padding: 0.5rem 0.25rem; border: 1px solid #334155;">
+            <span id="cd-seconds" class="font-mono tabular-nums" style="display: block; font-size: 1.25rem; font-weight: 700; color: #FCD34D;">--</span>
+            <span style="display: block; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.08em; color: #CBD5E1;">Seg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid-2">
+        <div class="bento-card" style="padding: 0.875rem;">
+          <span class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); font-weight: 700;">Disponibles</span>
+          <p id="kpi-available" class="font-mono tabular-nums" style="margin: 0.15rem 0; font-size: 1.5rem; font-weight: 800; color: var(--ink);">100</p>
+          <span style="font-size: 0.7rem; color: var(--ok); font-weight: 600;">Listos para venta</span>
+        </div>
+        <div class="bento-amber" style="padding: 0.875rem;">
+          <span class="font-mono" style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); font-weight: 700;">Recaudación</span>
+          <p id="kpi-revenue" class="font-mono tabular-nums" style="margin: 0.15rem 0; font-size: 1.35rem; font-weight: 800; color: var(--ink);">$0</p>
+          <span id="hero-stats-text" class="font-mono tabular-nums" style="font-size: 0.7rem; color: var(--ink); font-weight: 600;">0 vendidos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premios -->
+    <section id="premios" class="section-stack">
+      <div>
+        <p class="eyebrow">Colección Oficial</p>
+        <h2 class="h2-section">Premios del Sorteo</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.625rem;">
+        <article class="bento-card" style="padding: 0.875rem; display: flex; align-items: center; gap: 0.875rem;">
+          <div style="width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #0F172A; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="font-mono" style="font-size: 0.7rem; font-weight: 700; color: #FCD34D;">1RO</span>
+          </div>
+          <div style="min-width: 0;">
+            <h3 style="margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--ink);">Whisky 18 Años</h3>
+            <p style="margin: 0.1rem 0; font-size: 0.7rem; color: var(--accent); font-weight: 700;">Single Malt de Lujo · 750 ml</p>
+            <p style="margin: 0; font-size: 0.7rem; color: var(--ink-muted);">Roble tostado, miel silvestre y especias.</p>
+          </div>
+        </article>
+        <article class="bento-card" style="padding: 0.875rem; display: flex; align-items: center; gap: 0.875rem;">
+          <div style="width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: #1E293B; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="font-mono" style="font-size: 0.7rem; font-weight: 700; color: #FFFFFF;">2DO</span>
+          </div>
+          <div style="min-width: 0;">
+            <h3 style="margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--ink);">Tequila Añejo</h3>
+            <p style="margin: 0.1rem 0; font-size: 0.7rem; color: var(--accent); font-weight: 700;">Artesanal Tapón de Cristal · 750 ml</p>
+            <p style="margin: 0; font-size: 0.7rem; color: var(--ink-muted);">100% agave azul reposado en barrica.</p>
+          </div>
+        </article>
+        <article class="bento-card" style="padding: 0.875rem; display: flex; align-items: center; gap: 0.875rem;">
+          <div style="width: 3.5rem; height: 3.5rem; border-radius: 1rem; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <span class="font-mono" style="font-size: 0.7rem; font-weight: 700; color: #FFFFFF;">3RO</span>
+          </div>
+          <div style="min-width: 0;">
+            <h3 style="margin: 0; font-size: 0.875rem; font-weight: 700; color: var(--ink);">Rompope Tradicional</h3>
+            <p style="margin: 0.1rem 0; font-size: 0.7rem; color: var(--accent); font-weight: 700;">Artesanal Gourmet · 750 ml</p>
+            <p style="margin: 0; font-size: 0.7rem; color: var(--ink-muted);">Receta conventual cremosa con vainilla.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección 2: Boletos y Registro -->
+    <section id="boletos" class="section-stack no-print">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+        <div>
+          <p class="eyebrow">Paso 1 y 2</p>
+          <h2 class="h2-section">Boletos (001-100)</h2>
+        </div>
+        <div class="bento-card" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.65rem; border-radius: 0.75rem;">
+          <label for="ticket-price-input" class="font-mono" style="font-size: 0.65rem; font-weight: 700; color: var(--ink-muted);">MXN $</label>
+          <input id="ticket-price-input" type="number" min="1" step="1" value="150" inputmode="numeric"
+            style="width: 3.4rem; border: none; background: transparent; font-size: 1rem; font-family: var(--font-mono); font-weight: 700; color: var(--ink);" class="tabular-nums">
+        </div>
+      </div>
+
+      <div class="bento-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <div style="position: relative; flex: 1;">
+            <input id="ticket-search" type="search" inputmode="numeric" placeholder="Buscar # (ej. 042)..." aria-label="Buscar número de boleto"
+              class="field-input field-input-muted font-mono tabular-nums" style="padding-left: 2rem;">
+            <svg width="14" height="14" fill="none" stroke="#475569" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; left: 0.65rem; top: 50%; transform: translateY(-50%);">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </div>
+          <button id="btn-random-ticket" type="button" class="btn-amber" style="flex-shrink: 0;">Al azar</button>
+        </div>
+
+        <div class="grid-3 filter-bar" role="group" aria-label="Filtrar boletos">
+          <button type="button" data-filter="all" class="filter-btn is-active">Todos</button>
+          <button type="button" data-filter="available" class="filter-btn">Libres</button>
+          <button type="button" data-filter="sold" class="filter-btn">Vendidos</button>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.7rem; color: var(--ink-muted);">
+          <span style="display: inline-flex; align-items: center; gap: 0.35rem;"><span style="width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; border: 1px solid var(--line-strong); background: var(--surface); display: inline-block;"></span> Libre (<strong id="count-available" class="font-mono tabular-nums" style="color: var(--ink);">100</strong>)</span>
+          <span style="display: inline-flex; align-items: center; gap: 0.35rem;"><span style="width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; background: var(--brand); display: inline-block;"></span> Tuyo (<strong id="count-selected" class="font-mono tabular-nums" style="color: var(--ink);">0</strong>)</span>
+          <span style="display: inline-flex; align-items: center; gap: 0.35rem;"><span style="width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; background: #E2E8F0; border: 1px solid #CBD5E1; display: inline-block;"></span> Vendido (<strong id="count-sold" class="font-mono tabular-nums" style="color: var(--ink);">0</strong>)</span>
+        </div>
+
+        <div id="ticket-grid" class="grid-5" role="grid" aria-label="Tablero de boletos del 001 al 100"></div>
+
+        <div id="ticket-no-results" class="hidden" style="padding: 1.75rem 1rem; text-align: center; border: 1px dashed var(--line-strong); border-radius: 0.75rem; background: var(--surface-muted);">
+          <p style="margin: 0 0 0.5rem 0; font-size: 0.75rem; color: var(--ink-muted);">No hay boletos con ese filtro.</p>
+          <button id="btn-reset-ticket-filters" type="button" class="btn-primary">Mostrar todos</button>
+        </div>
+      </div>
+
+      <!-- Registro de Compra -->
+      <div id="registro-card" class="bento-card" style="padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <div>
+          <h3 style="margin: 0; font-size: 1rem; font-weight: 700; color: var(--ink);">Registro de Compra</h3>
+          <p style="margin: 0.15rem 0 0 0; font-size: 0.7rem; color: var(--ink-muted);">Se guarda en este iPhone y se envía a <span class="font-mono" style="color: var(--ink);">ernestoelesban@gmail.com</span>.</p>
+        </div>
+
+        <div style="padding: 0.75rem; border-radius: 0.75rem; background: var(--surface-muted); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 0.5rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.7rem; color: var(--ink-muted);">
+            <span>Boletos seleccionados</span>
+            <button id="btn-clear-selection" type="button" class="hidden" style="background: none; border: none; color: var(--accent); font-weight: 700; font-size: 0.72rem; padding: 0.25rem;">Limpiar</button>
+          </div>
+          <div id="selected-tickets-pills" style="display: flex; flex-wrap: wrap; gap: 0.375rem; min-height: 1.5rem; font-size: 0.75rem; color: var(--ink-muted); font-style: italic;">Ningún boleto seleccionado.</div>
+          <div style="padding-top: 0.5rem; border-top: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between;">
+            <span style="font-size: 0.75rem; font-weight: 600; color: var(--ink);">Total a pagar</span>
+            <span id="checkout-total" class="font-mono tabular-nums" style="font-size: 1.125rem; font-weight: 800; color: var(--ink);">$0.00 MXN</span>
+          </div>
+        </div>
+
+        <form id="purchase-form" style="display: flex; flex-direction: column; gap: 0.65rem;" novalidate>
+          <div>
+            <label for="buyer-name" class="field-label">Nombre completo *</label>
+            <input id="buyer-name" type="text" required minlength="3" maxlength="100" autocomplete="name" placeholder="Ej. Ana Sofía Morales" class="field-input">
+          </div>
+          <div>
+            <label for="buyer-phone" class="field-label">Teléfono / WhatsApp *</label>
+            <input id="buyer-phone" type="tel" required minlength="8" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="Ej. 477 123 4567" class="field-input font-mono tabular-nums">
+          </div>
+          <div>
+            <label for="buyer-email" class="field-label">Correo electrónico *</label>
+            <input id="buyer-email" type="email" required maxlength="120" autocomplete="email" placeholder="Ej. correo@dominio.com" class="field-input">
+          </div>
+          <div>
+            <label for="buyer-notes" class="field-label">Notas opcionales</label>
+            <textarea id="buyer-notes" rows="2" maxlength="200" placeholder="Ej. Pago por transferencia" class="field-input" style="resize: none; min-height: 3.75rem;"></textarea>
+          </div>
+          <div id="form-error" class="hidden" style="font-size: 0.75rem; color: var(--danger); background: var(--danger-soft); border: 1px solid rgba(185,28,28,0.3); border-radius: 0.75rem; padding: 0.625rem; font-weight: 600;" role="alert"></div>
+          <button type="submit" id="btn-confirm-purchase" class="btn-primary" style="width: 100%; font-size: 0.85rem;">
+            Guardar y Enviar a ernestoelesban@gmail.com
+          </button>
+          <p id="email-send-status" class="hidden font-mono" style="margin: 0; font-size: 0.7rem; text-align: center; border-radius: 0.5rem; padding: 0.5rem;"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Sección 3: Participantes y Respaldo -->
+    <section id="participantes" class="section-stack no-print">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+        <div>
+          <p class="eyebrow">Registro</p>
+          <h2 class="h2-section">Participantes</h2>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+          <button id="btn-undo-sale" type="button" class="btn-chip">Deshacer</button>
+          <button id="btn-backup-json" type="button" class="btn-chip">Exp JSON</button>
+          <button id="btn-import-json" type="button" class="btn-chip">Imp JSON</button>
+          <button id="btn-export-csv" type="button" class="btn-chip btn-chip-dark">CSV</button>
+          <button id="btn-reset-data" type="button" class="btn-chip btn-chip-danger">Reiniciar</button>
+        </div>
+      </div>
+      <input id="input-import-file" type="file" accept=".json,application/json" class="hidden" aria-label="Importar respaldo JSON">
+
+      <div id="participants-list" style="display: flex; flex-direction: column; gap: 0.625rem;"></div>
+      <div id="participants-empty" class="bento-card" style="padding: 2rem 1.25rem; text-align: center;">
+        <p style="margin: 0; font-size: 0.75rem; color: var(--ink-muted);">Aún no hay boletos vendidos. Selecciona números arriba para registrar tu primera compra.</p>
+      </div>
+    </section>
+
+    <!-- Sección 4: Ruleta Oficial -->
+    <section id="ruleta" class="bento-dark no-print" style="padding: 1.25rem; display: flex; flex-direction: column; gap: 1.1rem;">
+      <div>
+        <p class="eyebrow eyebrow-amber">Sorteo Oficial</p>
+        <h2 style="margin: 0.15rem 0 0 0; font-size: 1.25rem; font-weight: 800; color: #FFFFFF;">Ruleta de Ganadores</h2>
+        <p style="margin: 0.25rem 0 0 0; font-size: 0.75rem; color: #CBD5E1;">Cada boleto vendido ocupa un sector proporcional con selección criptográfica CSPRNG.</p>
+      </div>
+
+      <div style="position: relative; width: 100%; max-width: 280px; aspect-ratio: 1 / 1; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+        <div style="position: absolute; top: -0.6rem; left: 50%; transform: translateX(-50%); z-index: 20;" aria-hidden="true">
+          <svg width="30" height="34" viewBox="0 0 36 40">
+            <polygon points="18,40 4,6 32,6" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <canvas id="roulette-canvas" style="width: 100%; height: 100%; border-radius: 999px; box-shadow: 0 20px 35px rgba(0,0,0,0.45); border: 4px solid rgba(251,191,36,0.75); background: #0F172A;"></canvas>
+        <div style="position: absolute; width: 3rem; height: 3rem; border-radius: 999px; background: #020617; border: 3px solid #FCD34D; display: flex; align-items: center; justify-content: center; pointer-events: none;">
+          <span class="font-mono" style="color: #FCD34D; font-weight: 700; font-size: 0.75rem;">SV</span>
+        </div>
+      </div>
+      <p id="wheel-count-label" class="font-mono tabular-nums" style="margin: 0; text-align: center; font-size: 0.75rem; color: #CBD5E1;">0 boletos activos en la ruleta</p>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div>
+          <label for="prize-selector" class="eyebrow eyebrow-amber" style="display: block; margin-bottom: 0.35rem;">Premio a Sortear</label>
+          <select id="prize-selector" style="width: 100%; min-height: 2.75rem; border-radius: 0.75rem; background: #1E293B; border: 1px solid #334155; color: #FFFFFF; padding: 0.5rem 0.75rem; font-size: 1rem; font-weight: 600;">
+            <option value="3er Lugar">3er Lugar - Rompope Tradicional</option>
+            <option value="2do Lugar">2do Lugar - Tequila Añejo</option>
+            <option value="1er Lugar">1er Lugar - Whisky 18 Años</option>
+          </select>
+        </div>
+        <label style="display: flex; align-items: flex-start; gap: 0.625rem; cursor: pointer; user-select: none; min-height: 2.75rem; padding-top: 0.25rem;">
+          <input id="exclude-winners-checkbox" type="checkbox" checked style="margin-top: 0.15rem; width: 1.1rem; height: 1.1rem; accent-color: #FBBF24;">
+          <span style="font-size: 0.75rem; color: #CBD5E1; line-height: 1.4;">Excluir boletos ya ganadores en premios anteriores.</span>
+        </label>
+        <button id="btn-spin-wheel" type="button" style="width: 100%; min-height: 3rem; border-radius: 0.75rem; border: none; background: #FBBF24; color: #020617; font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;">
+          Girar Ruleta Oficial
+        </button>
+        <p id="wheel-status-msg" class="font-mono" style="margin: 0; font-size: 0.75rem; color: #FCD34D; text-align: center; min-height: 1rem;"></p>
+        <div id="winner-banner" class="hidden" style="border-radius: 0.75rem; background: #1E293B; border: 1px solid rgba(251,191,36,0.6); padding: 1rem; text-align: center;">
+          <p id="winner-banner-label" class="eyebrow eyebrow-amber" style="margin: 0 0 0.25rem 0;"></p>
+          <p id="winner-banner-prize" style="margin: 0; font-size: 0.875rem; color: #FFFFFF; font-weight: 700;"></p>
+          <p id="winner-banner-ticket" class="font-mono tabular-nums" style="margin: 0.25rem 0; font-size: 1.5rem; font-weight: 800; color: #FCD34D;"></p>
+          <p id="winner-banner-name" style="margin: 0; font-size: 0.75rem; color: #E2E8F0;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acta de Resultados -->
+    <section id="resultados" class="section-stack print-section">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+        <div>
+          <p class="eyebrow">Acta Oficial</p>
+          <h2 class="h2-section">Resultados</h2>
+        </div>
+        <button id="btn-print-results" type="button" class="btn-secondary no-print">Imprimir Acta</button>
+      </div>
+      <div class="bento-card" style="overflow: hidden;">
+        <div id="results-list"></div>
+        <div id="results-empty" style="padding: 2rem 1.25rem; text-align: center; font-size: 0.75rem; color: var(--ink-muted);">Aún no se han registrado ganadores.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegación Inferior iOS (Home Indicator Safe) -->
+  <nav class="bottom-nav no-print" aria-label="Navegación móvil">
+    <div class="bottom-nav-inner">
+      <a href="#inicio" data-nav="inicio" class="nav-item is-active">
+        <span class="nav-num">01</span>
+        <span>Inicio</span>
+      </a>
+      <a href="#boletos" data-nav="boletos" class="nav-item">
+        <span class="nav-num">02</span>
+        <span>Boletos</span>
+      </a>
+      <a href="#participantes" data-nav="participantes" class="nav-item">
+        <span class="nav-num">03</span>
+        <span>Lista</span>
+      </a>
+      <a href="#ruleta" data-nav="ruleta" class="nav-item">
+        <span class="nav-num">04</span>
+        <span>Ruleta</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Modal Comandos -->
+  <div id="palette-modal" class="modal-backdrop is-top hidden no-print" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+    <div class="bento-card" style="max-width: 24rem; width: 100%; overflow: hidden; border-color: var(--line-strong);">
+      <div style="padding: 0.875rem; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 0.5rem;">
+        <span id="palette-title" class="sr-only">Menú de comandos</span>
+        <input id="palette-input" type="text" placeholder="Buscar acción..." style="width: 100%; border: none; background: transparent; font-size: 1rem; color: var(--ink); outline: none;">
+        <button id="btn-close-palette" type="button" class="btn-chip font-mono" aria-label="Cerrar menú">✕</button>
+      </div>
+      <div id="palette-list" style="max-height: 18rem; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.25rem;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Comprobante -->
+  <div id="receipt-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="bento-card" style="max-width: 24rem; width: 100%; padding: 1.25rem; border-color: var(--line-strong); display: flex; flex-direction: column; gap: 0.875rem;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between;">
+        <div>
+          <p class="eyebrow">Comprobante</p>
+          <h3 id="receipt-modal-title" style="margin: 0.15rem 0 0 0; font-size: 1.1rem; font-weight: 700; color: var(--ink);">Compra Registrada</h3>
+        </div>
+        <button id="btn-close-receipt" type="button" class="btn-chip" aria-label="Cerrar recibo">✕</button>
+      </div>
+      <div id="receipt-details" class="tabular-nums" style="background: var(--surface-muted); border-radius: 0.75rem; padding: 0.875rem; border: 1px solid var(--line); font-size: 0.75rem; display: flex; flex-direction: column; gap: 0.45rem;"></div>
+      <div id="receipt-email-badge" style="border-radius: 0.75rem; padding: 0.625rem; font-size: 0.7rem; font-weight: 600; border: 1px solid transparent;"></div>
+      <div class="grid-2">
+        <button id="btn-share-receipt" type="button" class="btn-amber">Compartir / Copiar</button>
+        <a id="btn-mailto-fallback" href="#" class="btn-secondary">Abrir Correo</a>
+      </div>
+      <div class="grid-2">
+        <button id="btn-print-receipt" type="button" class="btn-primary">Imprimir</button>
+        <button id="btn-done-receipt" type="button" class="btn-secondary">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación -->
+  <div id="confirm-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="bento-card" style="max-width: 21rem; width: 100%; padding: 1.25rem; border-color: var(--line-strong); display: flex; flex-direction: column; gap: 0.875rem;">
+      <h3 id="confirm-modal-title" style="margin: 0; font-size: 1rem; font-weight: 700; color: var(--ink);">Confirmar acción</h3>
+      <p id="confirm-modal-message" style="margin: 0; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.45;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button id="btn-confirm-cancel" type="button" class="btn-secondary">Cancelar</button>
+        <button id="btn-confirm-ok" type="button" class="btn-primary" style="background: var(--danger); border-color: var(--danger);">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-box hidden no-print" role="status" aria-live="polite"></div>
+  <div id="print-receipt-area" class="print-only" style="padding: 1.5rem; border: 1px solid #000; border-radius: 0.5rem; max-width: 32rem; margin: 0 auto;"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SCHEMA_VERSION = 3;
+      const STORAGE_KEY = 'rifa_san_valentin_2027_ios_v9';
+      const LEGACY_KEYS = ['rifa_san_valentin_2027_mobile_v8', 'rifa_san_valentin_2027_mobile_v7'];
+      const TOTAL_TICKETS = 100;
+      const ADMIN_EMAIL = 'ernestoelesban@gmail.com';
+      const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/' + ADMIN_EMAIL;
+      const DRAW_DATE_ISO = '2027-02-14T20:00:00-06:00';
+      const PRIZES_META = {
+        '1er Lugar': 'Whisky 18 Años (Single Malt de lujo)',
+        '2do Lugar': 'Tequila Añejo (Artesanal con tapón de cristal)',
+        '3er Lugar': 'Rompope Tradicional (Artesanal gourmet)'
+      };
+      const WHEEL_COLORS = ['#1E293B', '#B45309', '#334155', '#D97706', '#0F172A', '#92400E', '#475569', '#F59E0B'];
+
+      // Global Error Boundary
+      const ErrorBuffer = [];
+      const MAX_ERRORS = 12;
+      function recordError(kind, message) {
+        ErrorBuffer.push({ t: new Date().toISOString(), kind: String(kind), msg: String(message).slice(0, 220) });
+        if (ErrorBuffer.length > MAX_ERRORS) ErrorBuffer.shift();
+        const banner = document.getElementById('global-error-banner');
+        const txt = document.getElementById('global-error-text');
+        if (banner && txt) {
+          txt.textContent = 'Incidente registrado (' + kind + '). Tus datos permanecen seguros.';
+          banner.classList.remove('hidden');
+        }
+      }
+      window.addEventListener('error', function (ev) { recordError('runtime', ev && ev.message ? ev.message : 'Error'); });
+      window.addEventListener('unhandledrejection', function (ev) { recordError('promise', ev && ev.reason ? ev.reason : 'Rechazo'); });
+
+      // Almacenamiento seguro con fallback en memoria para WebViews restrictivos
+      const SafeStorage = {
+        _ram: new Map(),
+        get(key) {
+          try {
+            const raw = window.localStorage.getItem(key);
+            return raw ? JSON.parse(raw) : (this._ram.get(key) || null);
+          } catch (err) {
+            return this._ram.get(key) || null;
+          }
+        },
+        set(key, value) {
+          this._ram.set(key, value);
+          try {
+            window.localStorage.setItem(key, JSON.stringify(value));
+            return true;
+          } catch (err) {
+            recordError('storage', 'Cuota llena o WebView sin localStorage persistente');
+            return false;
+          }
+        }
+      };
+
+      function cryptoRandomInt(maxExclusive) {
+        if (maxExclusive <= 1) return 0;
+        if (window.crypto && window.crypto.getRandomValues) {
+          const range = 0x100000000;
+          const limit = range - (range % maxExclusive);
+          const buf = new Uint32Array(1);
+          let val;
+          do {
+            window.crypto.getRandomValues(buf);
+            val = buf[0];
+          } while (val >= limit);
+          return val % maxExclusive;
+        }
+        return Math.floor(Math.random() * maxExclusive);
+      }
+
+      function round2(num) { return Math.round((Number(num) + Number.EPSILON) * 100) / 100; }
+      function formatTicket(n) { return String(n).padStart(3, '0'); }
+      function formatMXN(amount) {
+        return '$' + round2(amount).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' MXN';
+      }
+      function debounce(fn, wait) {
+        let t = null;
+        return function () {
+          const args = arguments;
+          clearTimeout(t);
+          t = setTimeout(function () { fn.apply(null, args); }, wait);
+        };
+      }
+      function safeCsvCell(value) {
+        const str = String(value == null ? '' : value);
+        const neutralized = /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+        return '"' + neutralized.replace(/"/g, '""') + '"';
+      }
+      function generateFolio() {
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let rand = '';
+        for (let i = 0; i < 4; i++) rand += alphabet[cryptoRandomInt(alphabet.length)];
+        const ts = Date.now().toString(36).slice(-4).toUpperCase();
+        return 'SV27-' + ts + '-' + rand;
+      }
+
+      function sanitizeSale(s, seenTickets) {
+        if (!s || typeof s !== 'object' || !Array.isArray(s.tickets)) return null;
+        const cleanTickets = [];
+        s.tickets.forEach(function (rawNum) {
+          const n = Number(rawNum);
+          if (Number.isInteger(n) && n >= 1 && n <= TOTAL_TICKETS && !seenTickets.has(n)) {
+            seenTickets.add(n);
+            cleanTickets.push(n);
+          }
+        });
+        if (cleanTickets.length === 0) return null;
+        return {
+          folio: String(s.folio || generateFolio()).slice(0, 32),
+          tickets: cleanTickets.sort(function (a, b) { return a - b; }),
+          name: String(s.name || 'Participante').slice(0, 120),
+          phone: String(s.phone || '').slice(0, 30),
+          email: String(s.email || '').slice(0, 120),
+          notes: String(s.notes || '').slice(0, 240),
+          total: Number.isFinite(Number(s.total)) ? round2(s.total) : 0,
+          timestamp: s.timestamp || new Date().toISOString(),
+          emailStatus: String(s.emailStatus || 'pendiente')
+        };
+      }
+
+      function defaultState() { return { schemaVersion: SCHEMA_VERSION, price: 150, sales: [], results: [] }; }
+      function migrateState(raw) {
+        if (!raw || typeof raw !== 'object') return defaultState();
+        const seenTickets = new Set();
+        const cleanSales = Array.isArray(raw.sales)
+          ? raw.sales.map(function (s) { return sanitizeSale(s, seenTickets); }).filter(Boolean)
+          : [];
+        const cleanResults = Array.isArray(raw.results)
+          ? raw.results.filter(function (r) {
+              return r && typeof r === 'object' && Number.isInteger(Number(r.ticket)) && seenTickets.has(Number(r.ticket));
+            }).map(function (r) {
+              return {
+                place: String(r.place || '').slice(0, 40),
+                prize: String(r.prize || '').slice(0, 120),
+                ticket: Number(r.ticket),
+                name: String(r.name || '').slice(0, 120),
+                phone: String(r.phone || '').slice(0, 30),
+                folio: String(r.folio || '').slice(0, 32),
+                timestamp: r.timestamp || new Date().toISOString()
+              };
+            })
+          : [];
+        return {
+          schemaVersion: SCHEMA_VERSION,
+          price: Number(raw.price) > 0 ? round2(raw.price) : 150,
+          sales: cleanSales,
+          results: cleanResults
+        };
+      }
+
+      function loadInitialState() {
+        let current = SafeStorage.get(STORAGE_KEY);
+        if (!current) {
+          for (let i = 0; i < LEGACY_KEYS.length; i++) {
+            const legacy = SafeStorage.get(LEGACY_KEYS[i]);
+            if (legacy) {
+              current = legacy;
+              break;
+            }
+          }
+        }
+        const migrated = migrateState(current);
+        SafeStorage.set(STORAGE_KEY, migrated);
+        return migrated;
+      }
+
+      let AppState = loadInitialState();
+      let selectedTickets = new Set();
+      let currentFilter = 'all';
+      let currentSearch = '';
+      let isSpinning = false;
+      let isSubmitting = false;
+      let wheelRotation = 0;
+      let wheelSize = 280;
+      let pendingConfirmCallback = null;
+      let lastReceiptSale = null;
+      let toastTimer = null;
+      let countdownTimer = null;
+
+      function saveState() { SafeStorage.set(STORAGE_KEY, AppState); }
+      function getSoldMap() {
+        const map = new Map();
+        AppState.sales.forEach(function (sale) {
+          sale.tickets.forEach(function (t) { map.set(t, sale); });
+        });
+        return map;
+      }
+
+      function buildPlainReceiptText(sale) {
+        return (
+          'Comprobante - Rifa Especial San Valentín 2027\n' +
+          'Folio: ' + sale.folio + '\n' +
+          'Boletos: ' + sale.tickets.map(formatTicket).join(', ') + '\n' +
+          'Comprador: ' + sale.name + '\n' +
+          'Teléfono: ' + sale.phone + '\n' +
+          'Correo: ' + sale.email + '\n' +
+          'Total: ' + formatMXN(sale.total) + '\n' +
+          'Notas: ' + (sale.notes || 'Ninguna') + '\n' +
+          'Fecha: ' + new Date(sale.timestamp).toLocaleString('es-MX')
+        );
+      }
+
+      function buildMailtoUrl(sale) {
+        const subject = encodeURIComponent('Rifa San Valentín 2027 - Folio ' + sale.folio + ' (' + sale.tickets.map(formatTicket).join(', ') + ')');
+        const body = encodeURIComponent(buildPlainReceiptText(sale));
+        return 'mailto:' + ADMIN_EMAIL + '?subject=' + subject + '&body=' + body;
+      }
+
+      async function sendSaleEmail(sale) {
+        if (window.location.protocol === 'file:' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
+          return { ok: false, msg: 'Modo local/offline: guardado en celular. Usa "Abrir Correo" o "Compartir".' };
+        }
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(function () { controller.abort(); }, 7000) : null;
+        try {
+          const res = await fetch(EMAIL_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            signal: controller ? controller.signal : undefined,
+            body: JSON.stringify({
+              _subject: 'Rifa San Valentín 2027 · Folio ' + sale.folio,
+              _template: 'table',
+              _captcha: 'false',
+              Folio: sale.folio,
+              Boletos: sale.tickets.map(formatTicket).join(', '),
+              Comprador: sale.name,
+              Telefono: sale.phone,
+              Correo_Comprador: sale.email,
+              Total_MXN: formatMXN(sale.total),
+              Notas: sale.notes || 'Sin notas',
+              Fecha: new Date(sale.timestamp).toLocaleString('es-MX')
+            })
+          });
+          if (timeoutId) clearTimeout(timeoutId);
+          if (res.ok) return { ok: true, msg: 'Enviado automáticamente a ' + ADMIN_EMAIL };
+          return { ok: false, msg: 'Guardado local. Usa "Abrir Correo" para enviar a ' + ADMIN_EMAIL };
+        } catch (err) {
+          if (timeoutId) clearTimeout(timeoutId);
+          return { ok: false, msg: 'Sin conexión directa. Guardado local; usa "Abrir Correo" o "Compartir".' };
+        }
+      }
+
+      function updateNetworkPill() {
+        const pill = document.getElementById('net-status-pill');
+        const text = document.getElementById('net-status-text');
+        if (!pill || !text) return;
+        const offline = window.location.protocol === 'file:' || (typeof navigator !== 'undefined' && navigator.onLine === false);
+        pill.classList.toggle('is-offline', offline);
+        text.textContent = offline ? 'Offline' : 'En línea';
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+      }
+
+      function openConfirmModal(title, message, onConfirm) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-message').textContent = message;
+        pendingConfirmCallback = onConfirm;
+        const m = document.getElementById('confirm-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      }
+      function closeConfirmModal() {
+        const m = document.getElementById('confirm-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+        pendingConfirmCallback = null;
+      }
+
+      function updateCountdown() {
+        const diff = Math.max(0, new Date(DRAW_DATE_ISO).getTime() - Date.now());
+        document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      }
+
+      function renderTicketGrid() {
+        const grid = document.getElementById('ticket-grid');
+        const noResults = document.getElementById('ticket-no-results');
+        grid.textContent = '';
+        const soldMap = getSoldMap();
+        const availableCount = TOTAL_TICKETS - soldMap.size;
+        const totalRevenue = AppState.sales.reduce(function (acc, s) { return acc + (Number(s.total) || 0); }, 0);
+
+        document.getElementById('count-available').textContent = String(availableCount);
+        document.getElementById('kpi-available').textContent = String(availableCount);
+        document.getElementById('count-selected').textContent = String(selectedTickets.size);
+        document.getElementById('count-sold').textContent = String(soldMap.size);
+        document.getElementById('hero-stats-text').textContent = soldMap.size + ' vendidos';
+        document.getElementById('kpi-revenue').textContent = '$' + round2(totalRevenue).toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+
+        const frag = document.createDocumentFragment();
+        const query = currentSearch.trim();
+        let renderedCount = 0;
+
+        for (let i = 1; i <= TOTAL_TICKETS; i++) {
+          const label = formatTicket(i);
+          const isSold = soldMap.has(i);
+          const isSelected = selectedTickets.has(i);
+          if (currentFilter === 'available' && isSold) continue;
+          if (currentFilter === 'sold' && !isSold) continue;
+          if (query && !label.includes(query)) continue;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = label;
+          btn.className = 'ticket-btn tabular-nums';
+
+          if (isSold) {
+            const sale = soldMap.get(i);
+            btn.disabled = true;
+            btn.title = 'Vendido a ' + sale.name;
+            btn.setAttribute('aria-label', 'Boleto ' + label + ' vendido');
+            btn.classList.add('is-sold');
+          } else if (isSelected) {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.setAttribute('aria-label', 'Boleto ' + label + ' seleccionado');
+            btn.classList.add('is-selected');
+          } else {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('aria-label', 'Seleccionar boleto ' + label);
+          }
+
+          if (!isSold) {
+            btn.addEventListener('click', function () {
+              if (selectedTickets.has(i)) selectedTickets.delete(i);
+              else selectedTickets.add(i);
+              renderTicketGrid(); renderCheckoutSummary();
+            });
+          }
+          frag.appendChild(btn);
+          renderedCount++;
+        }
+
+        grid.appendChild(frag);
+        noResults.classList.toggle('hidden', renderedCount > 0);
+      }
+
+      function renderCheckoutSummary() {
+        const container = document.getElementById('selected-tickets-pills');
+        const clearBtn = document.getElementById('btn-clear-selection');
+        container.textContent = '';
+        const sorted = Array.from(selectedTickets).sort(function (a, b) { return a - b; });
+        if (sorted.length === 0) {
+          container.style.fontStyle = 'italic';
+          container.style.color = 'var(--ink-muted)';
+          container.textContent = 'Ningún boleto seleccionado.';
+          clearBtn.classList.add('hidden');
+        } else {
+          container.style.fontStyle = 'normal';
+          clearBtn.classList.remove('hidden');
+          const frag = document.createDocumentFragment();
+          sorted.forEach(function (t) {
+            const pill = document.createElement('span');
+            pill.className = 'font-mono tabular-nums';
+            pill.style.cssText = 'display:inline-flex;align-items:center;padding:0.2rem 0.5rem;border-radius:0.5rem;background:var(--accent-soft);color:var(--ink);border:1px solid #F59E0B;font-size:0.75rem;font-weight:700;';
+            pill.textContent = '#' + formatTicket(t);
+            frag.appendChild(pill);
+          });
+          container.appendChild(frag);
+        }
+        document.getElementById('checkout-total').textContent = formatMXN(round2(sorted.length * AppState.price));
+      }
+
+      function renderParticipants() {
+        const list = document.getElementById('participants-list');
+        const empty = document.getElementById('participants-empty');
+        list.textContent = '';
+        if (AppState.sales.length === 0) { empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+
+        const frag = document.createDocumentFragment();
+        AppState.sales.slice().reverse().forEach(function (sale) {
+          const card = document.createElement('article');
+          card.className = 'bento-card';
+          card.style.cssText = 'padding:0.875rem;display:flex;flex-direction:column;gap:0.5rem;';
+
+          const top = document.createElement('div');
+          top.style.cssText = 'display:flex;align-items:flex-start;justify-content:space-between;gap:0.5rem;';
+          const left = document.createElement('div');
+          const folio = document.createElement('p');
+          folio.className = 'font-mono';
+          folio.style.cssText = 'margin:0;font-size:0.68rem;font-weight:700;color:var(--accent);';
+          folio.textContent = sale.folio;
+          const name = document.createElement('h3');
+          name.style.cssText = 'margin:0.1rem 0 0 0;font-size:0.875rem;font-weight:700;color:var(--ink);';
+          name.textContent = sale.name;
+          left.append(folio, name);
+
+          const total = document.createElement('span');
+          total.className = 'font-mono tabular-nums';
+          total.style.cssText = 'font-size:0.75rem;font-weight:800;color:var(--ink);flex-shrink:0;';
+          total.textContent = formatMXN(sale.total);
+          top.append(left, total);
+
+          const mid = document.createElement('div');
+          mid.style.cssText = 'font-size:0.7rem;color:var(--ink-muted);display:flex;flex-direction:column;gap:0.15rem;';
+          const pTickets = document.createElement('p');
+          pTickets.className = 'font-mono';
+          pTickets.style.cssText = 'margin:0;font-weight:600;color:var(--ink);';
+          pTickets.textContent = 'Boletos: ' + sale.tickets.map(formatTicket).join(', ');
+          const pContact = document.createElement('p');
+          pContact.style.margin = '0';
+          pContact.textContent = sale.phone + ' · ' + sale.email;
+          mid.append(pTickets, pContact);
+
+          const bottom = document.createElement('div');
+          bottom.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding-top:0.45rem;border-top:1px solid var(--line);';
+          const badge = document.createElement('span');
+          const isSent = sale.emailStatus === 'enviado';
+          badge.className = 'font-mono';
+          badge.style.cssText = 'font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:0.4rem;font-weight:600;' +
+            (isSent ? 'background:var(--ok-soft);color:var(--ok);' : 'background:var(--accent-soft);color:var(--ink);');
+          badge.textContent = isSent ? 'Correo enviado' : 'Respaldo local';
+
+          const btnReceipt = document.createElement('button');
+          btnReceipt.type = 'button';
+          btnReceipt.style.cssText = 'background:none;border:none;font-size:0.75rem;font-weight:700;color:var(--accent);text-decoration:underline;min-height:2.25rem;padding:0 0.25rem;';
+          btnReceipt.textContent = 'Recibo / Compartir';
+          btnReceipt.addEventListener('click', function () { showReceiptModal(sale); });
+          bottom.append(badge, btnReceipt);
+
+          card.append(top, mid, bottom);
+          frag.appendChild(card);
+        });
+        list.appendChild(frag);
+      }
+
+      function showReceiptModal(sale, emailInfo) {
+        lastReceiptSale = sale;
+        const container = document.getElementById('receipt-details');
+        const printArea = document.getElementById('print-receipt-area');
+        const badge = document.getElementById('receipt-email-badge');
+        const mailtoBtn = document.getElementById('btn-mailto-fallback');
+        container.textContent = '';
+
+        const rows = [
+          ['Folio', sale.folio],
+          ['Comprador', sale.name],
+          ['Teléfono', sale.phone],
+          ['Correo', sale.email],
+          ['Boletos', sale.tickets.map(formatTicket).join(', ')],
+          ['Total', formatMXN(sale.total)],
+          ['Fecha', new Date(sale.timestamp).toLocaleString('es-MX')]
+        ];
+        if (sale.notes) rows.push(['Notas', sale.notes]);
+
+        rows.forEach(function (pair) {
+          const row = document.createElement('div');
+          row.style.cssText = 'display:flex;justify-content:space-between;gap:0.75rem;';
+          const k = document.createElement('span');
+          k.style.cssText = 'color:var(--ink-muted);flex-shrink:0;';
+          k.textContent = pair[0];
+          const v = document.createElement('span');
+          v.className = 'font-mono';
+          v.style.cssText = 'font-weight:600;color:var(--ink);text-align:right;word-break:break-word;';
+          v.textContent = pair[1];
+          row.append(k, v);
+          container.appendChild(row);
+        });
+
+        const sent = (emailInfo && emailInfo.ok) || sale.emailStatus === 'enviado';
+        badge.style.cssText = 'border-radius:0.75rem;padding:0.625rem;font-size:0.7rem;font-weight:600;border:1px solid;' +
+          (sent ? 'background:var(--ok-soft);color:var(--ok);border-color:rgba(4,120,87,0.3);' : 'background:var(--accent-soft);color:var(--ink);border-color:#F59E0B;');
+        badge.textContent = (emailInfo && emailInfo.msg) || (sent ? 'Notificación enviada a ' + ADMIN_EMAIL : 'Guardado local. Usa "Compartir / Copiar" o "Abrir Correo".');
+        mailtoBtn.href = buildMailtoUrl(sale);
+
+        printArea.textContent = '';
+        const h = document.createElement('h2');
+        h.style.cssText = 'font-size:1.1rem;font-weight:700;margin:0 0 0.5rem 0;';
+        h.textContent = 'Comprobante - Rifa Especial San Valentín 2027';
+        printArea.appendChild(h);
+        rows.forEach(function (pair) {
+          const p = document.createElement('p');
+          p.style.cssText = 'font-size:0.85rem;margin:0.25rem 0;';
+          const strong = document.createElement('strong');
+          strong.textContent = pair[0] + ': ';
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(pair[1]));
+          printArea.appendChild(p);
+        });
+
+        const modal = document.getElementById('receipt-modal');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16px;';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? 'Comprobante copiado.' : 'Mantén pulsado para copiar.');
+        } catch (err) {
+          showToast('No se pudo copiar automáticamente.');
+        }
+      }
+
+      function shareOrCopyReceipt() {
+        if (!lastReceiptSale) return;
+        const text = buildPlainReceiptText(lastReceiptSale);
+        if (navigator.share) {
+          navigator.share({
+            title: 'Boleto Rifa San Valentín 2027 · ' + lastReceiptSale.folio,
+            text: text
+          }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Comprobante copiado al portapapeles.');
+          }, function () {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function getEligibleWheelEntries() {
+        const excludeWinners = document.getElementById('exclude-winners-checkbox').checked;
+        const winningTickets = new Set(AppState.results.map(function (r) { return r.ticket; }));
+        const entries = [];
+        AppState.sales.forEach(function (sale) {
+          sale.tickets.forEach(function (t) {
+            if (excludeWinners && winningTickets.has(t)) return;
+            entries.push({ ticket: t, sale: sale });
+          });
+        });
+        entries.sort(function (a, b) { return a.ticket - b.ticket; });
+        return entries;
+      }
+
+      function resizeWheelCanvas() {
+        const canvas = document.getElementById('roulette-canvas');
+        const rect = canvas.getBoundingClientRect();
+        wheelSize = Math.max(220, Math.floor(rect.width || 280));
+        const dpr = Math.min(3, window.devicePixelRatio || 1);
+        canvas.width = wheelSize * dpr;
+        canvas.height = wheelSize * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawWheel();
+      }
+
+      function drawWheel() {
+        const canvas = document.getElementById('roulette-canvas');
+        const ctx = canvas.getContext('2d');
+        const cx = wheelSize / 2;
+        const cy = wheelSize / 2;
+        const radius = wheelSize / 2 - 5;
+        ctx.clearRect(0, 0, wheelSize, wheelSize);
+
+        const entries = getEligibleWheelEntries();
+        document.getElementById('wheel-count-label').textContent =
+          entries.length + ' boleto' + (entries.length === 1 ? '' : 's') + ' activo' + (entries.length === 1 ? '' : 's') + ' en la ruleta';
+        document.getElementById('btn-spin-wheel').disabled = isSpinning || entries.length === 0;
+
+        if (entries.length === 0) {
+          ctx.fillStyle = '#0F172A';
+          ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FBBF24'; ctx.font = '600 13px sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('Sin boletos vendidos', cx, cy - 8);
+          ctx.fillStyle = '#94A3B8'; ctx.font = '400 11px sans-serif';
+          ctx.fillText('Registra una compra arriba', cx, cy + 12);
+          return;
+        }
+
+        const arc = (Math.PI * 2) / entries.length;
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(wheelRotation);
+        entries.forEach(function (entry, idx) {
+          const startAngle = idx * arc;
+          ctx.beginPath(); ctx.moveTo(0, 0);
+          ctx.arc(0, 0, radius, startAngle, startAngle + arc);
+          ctx.closePath();
+          ctx.fillStyle = WHEEL_COLORS[idx % WHEEL_COLORS.length];
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(241, 245, 249, 0.22)';
+          ctx.lineWidth = entries.length > 40 ? 0.7 : 1.2;
+          ctx.stroke();
+
+          ctx.save(); ctx.rotate(startAngle + arc / 2);
+          ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#F1F5F9';
+          ctx.font = '600 ' + (entries.length > 50 ? 8 : entries.length > 25 ? 10 : 12) + 'px monospace';
+          ctx.fillText(formatTicket(entry.ticket), radius - 10, 0);
+          ctx.restore();
+        });
+        ctx.restore();
+      }
+
+      function launchConfetti() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        const colors = ['#F59E0B', '#FBBF24', '#0F172A', '#10B981', '#E2E8F0'];
+        const particles = Array.from({ length: 56 }, function () {
+          return {
+            x: cryptoRandomInt(Math.max(1, canvas.width)), y: -20 - cryptoRandomInt(80),
+            w: 6 + cryptoRandomInt(5), h: 4 + cryptoRandomInt(4),
+            vx: -2 + (cryptoRandomInt(400) / 100), vy: 2.5 + (cryptoRandomInt(400) / 100),
+            rot: (cryptoRandomInt(314) / 100), vrot: -0.1 + (cryptoRandomInt(20) / 100),
+            color: colors[cryptoRandomInt(colors.length)]
+          };
+        });
+        let frames = 0;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          particles.forEach(function (p) {
+            p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
+            ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          });
+          if (++frames < 120) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      function spinWheel() {
+        const entries = getEligibleWheelEntries();
+        if (isSpinning || entries.length === 0) return;
+        const prizePlace = document.getElementById('prize-selector').value;
+        isSpinning = true;
+        document.getElementById('btn-spin-wheel').disabled = true;
+        document.getElementById('winner-banner').classList.add('hidden');
+        document.getElementById('wheel-status-msg').textContent = 'Girando ruleta para ' + prizePlace + '...';
+
+        const winnerIndex = cryptoRandomInt(entries.length);
+        const arc = (Math.PI * 2) / entries.length;
+        const targetAngle = -Math.PI / 2 - (winnerIndex * arc + arc / 2);
+        const startRotation = wheelRotation;
+        let delta = (targetAngle - (startRotation % (Math.PI * 2))) % (Math.PI * 2);
+        if (delta < 0) delta += Math.PI * 2;
+        const finalRotation = startRotation + Math.PI * 2 * (6 + cryptoRandomInt(2)) + delta;
+        const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 350 : 4200;
+        const startTime = performance.now();
+
+        function animate(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          wheelRotation = startRotation + (finalRotation - startRotation) * eased;
+          drawWheel();
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            isSpinning = false;
+            const winner = entries[winnerIndex];
+            const record = {
+              place: prizePlace, prize: PRIZES_META[prizePlace] || prizePlace, ticket: winner.ticket,
+              name: winner.sale.name, phone: winner.sale.phone, folio: winner.sale.folio,
+              timestamp: new Date().toISOString()
+            };
+            AppState.results.push(record); saveState();
+            document.getElementById('wheel-status-msg').textContent = '¡Ganador registrado en el acta!';
+            document.getElementById('winner-banner-label').textContent = '¡Ganador Oficial!';
+            document.getElementById('winner-banner-prize').textContent = record.place + ' - ' + record.prize;
+            document.getElementById('winner-banner-ticket').textContent = 'Boleto #' + formatTicket(record.ticket);
+            document.getElementById('winner-banner-name').textContent = record.name + ' (' + record.folio + ')';
+            document.getElementById('winner-banner').classList.remove('hidden');
+            renderResults(); drawWheel(); launchConfetti();
+            showToast('Ganador: #' + formatTicket(record.ticket));
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      function renderResults() {
+        const list = document.getElementById('results-list');
+        const empty = document.getElementById('results-empty');
+        list.textContent = '';
+        if (AppState.results.length === 0) { empty.classList.remove('hidden'); return; }
+        empty.classList.add('hidden');
+        const frag = document.createDocumentFragment();
+        AppState.results.slice().reverse().forEach(function (res, idx) {
+          const item = document.createElement('div');
+          item.style.cssText = 'padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;' +
+            (idx > 0 ? 'border-top:1px solid var(--line);' : '');
+          const left = document.createElement('div');
+          left.style.minWidth = '0';
+          const badge = document.createElement('span');
+          badge.className = 'font-mono';
+          badge.style.cssText = 'display:inline-block;font-size:0.625rem;text-transform:uppercase;letter-spacing:0.06em;font-weight:700;padding:0.15rem 0.5rem;border-radius:0.35rem;background:var(--accent-soft);color:var(--ink);border:1px solid #F59E0B;';
+          badge.textContent = res.place;
+          const title = document.createElement('h3');
+          title.style.cssText = 'margin:0.25rem 0 0.1rem 0;font-size:0.875rem;font-weight:700;color:var(--ink);';
+          title.textContent = res.prize;
+          const meta = document.createElement('p');
+          meta.className = 'font-mono';
+          meta.style.cssText = 'margin:0;font-size:0.65rem;color:var(--ink-muted);';
+          meta.textContent = res.name + ' · ' + res.folio;
+          left.append(badge, title, meta);
+          const num = document.createElement('p');
+          num.className = 'font-mono tabular-nums';
+          num.style.cssText = 'margin:0;font-size:1.5rem;font-weight:800;color:var(--accent);flex-shrink:0;';
+          num.textContent = '#' + formatTicket(res.ticket);
+          item.append(left, num);
+          frag.appendChild(item);
+        });
+        list.appendChild(frag);
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+
+      function exportJSONBackup() {
+        const blob = new Blob([JSON.stringify(AppState, null, 2)], { type: 'application/json;charset=utf-8;' });
+        downloadBlob(blob, 'rifa_san_valentin_2027_ios_backup_v9.json');
+        showToast('Respaldo JSON descargado.');
+      }
+
+      function handleImportJSON(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || '{}'));
+            const validated = migrateState(parsed);
+            openConfirmModal(
+              'Restaurar respaldo JSON',
+              'Se cargarán ' + validated.sales.length + ' compras y ' + validated.results.length + ' ganadores. ¿Reemplazar datos actuales?',
+              function () {
+                AppState = validated;
+                selectedTickets.clear();
+                saveState();
+                renderAll();
+                showToast('Respaldo restaurado (' + AppState.sales.length + ' compras).');
+              }
+            );
+          } catch (err) {
+            recordError('import', 'JSON inválido');
+            showToast('Archivo JSON inválido.');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      }
+
+      function exportCSV() {
+        if (AppState.sales.length === 0) { showToast('No hay ventas para exportar.'); return; }
+        const lines = [['Folio', 'Boletos', 'Comprador', 'Telefono', 'Correo', 'Notas', 'Total_MXN', 'Estado_Correo', 'Fecha_Hora'].join(',')];
+        AppState.sales.forEach(function (s) {
+          lines.push([
+            safeCsvCell(s.folio), safeCsvCell(s.tickets.map(formatTicket).join(' ')),
+            safeCsvCell(s.name), safeCsvCell(s.phone), safeCsvCell(s.email),
+            safeCsvCell(s.notes || ''), safeCsvCell(round2(s.total).toFixed(2)),
+            safeCsvCell(s.emailStatus || 'local'), safeCsvCell(new Date(s.timestamp).toISOString())
+          ].join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        downloadBlob(blob, 'rifa_san_valentin_2027_ios_v9.csv');
+        showToast('Archivo CSV exportado.');
+      }
+
+      function copyDiagnostics() {
+        const report = JSON.stringify({
+          schemaVersion: SCHEMA_VERSION,
+          online: navigator.onLine,
+          protocol: window.location.protocol,
+          sales: AppState.sales.length,
+          results: AppState.results.length,
+          errors: ErrorBuffer
+        }, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(function () { showToast('Diagnóstico copiado.'); }, function () { showToast('No se pudo copiar.'); });
+        } else { showToast('Diagnóstico listo.'); }
+      }
+
+      function undoLastSale() {
+        if (AppState.sales.length === 0) { showToast('No hay ventas para deshacer.'); return; }
+        const removed = AppState.sales.pop();
+        saveState(); renderAll();
+        showToast('Revertida: ' + removed.folio);
+      }
+
+      const PALETTE_COMMANDS = [
+        { label: 'Ir a Boletos (001-100)', action: function () { document.getElementById('boletos').scrollIntoView({ behavior: 'smooth' }); } },
+        { label: 'Ir a Participantes', action: function () { document.getElementById('participantes').scrollIntoView({ behavior: 'smooth' }); } },
+        { label: 'Ir a Ruleta Oficial', action: function () { document.getElementById('ruleta').scrollIntoView({ behavior: 'smooth' }); } },
+        { label: 'Deshacer última venta', action: undoLastSale },
+        { label: 'Descargar Respaldo JSON', action: exportJSONBackup },
+        { label: 'Importar Respaldo JSON', action: function () { document.getElementById('input-import-file').click(); } },
+        { label: 'Exportar CSV', action: exportCSV },
+        { label: 'Copiar Diagnóstico', action: copyDiagnostics },
+        { label: 'Imprimir Acta de Resultados', action: function () { window.print(); } }
+      ];
+
+      function openPalette() {
+        const modal = document.getElementById('palette-modal');
+        const input = document.getElementById('palette-input');
+        input.value = ''; renderPalette('');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+        setTimeout(function () { input.focus(); }, 20);
+      }
+      function closePalette() {
+        const modal = document.getElementById('palette-modal');
+        modal.classList.add('hidden'); modal.classList.remove('flex');
+      }
+      function renderPalette(query) {
+        const list = document.getElementById('palette-list');
+        list.textContent = '';
+        const q = query.trim().toLowerCase();
+        const filtered = PALETTE_COMMANDS.filter(function (c) { return !q || c.label.toLowerCase().includes(q); });
+        if (filtered.length === 0) {
+          const empty = document.createElement('p');
+          empty.style.cssText = 'padding:0.75rem;font-size:0.75rem;color:var(--ink-muted);text-align:center;margin:0;';
+          empty.textContent = 'Sin coincidencias.';
+          list.appendChild(empty); return;
+        }
+        const frag = document.createDocumentFragment();
+        filtered.forEach(function (cmd) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.style.cssText = 'width:100%;text-align:left;padding:0.65rem 0.75rem;border-radius:0.65rem;border:none;background:transparent;font-size:0.85rem;font-weight:500;color:var(--ink);min-height:2.75rem;';
+          btn.textContent = cmd.label;
+          btn.addEventListener('click', function () { closePalette(); cmd.action(); });
+          frag.appendChild(btn);
+        });
+        list.appendChild(frag);
+      }
+
+      function renderAll() {
+        document.getElementById('ticket-price-input').value = AppState.price;
+        renderTicketGrid(); renderCheckoutSummary(); renderParticipants(); renderResults(); drawWheel();
+      }
+
+      function resetTicketFilters() {
+        currentFilter = 'all'; currentSearch = '';
+        document.getElementById('ticket-search').value = '';
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all');
+        });
+        renderTicketGrid();
+      }
+
+      function initScrollSpy() {
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = ['inicio', 'boletos', 'participantes', 'ruleta']
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navItems.forEach(function (item) {
+                item.classList.toggle('is-active', item.getAttribute('data-nav') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 });
+        sections.forEach(function (sec) { observer.observe(sec); });
+      }
+
+      function initEvents() {
+        document.getElementById('ticket-price-input').addEventListener('change', function (e) {
+          const val = parseFloat(e.target.value);
+          if (Number.isFinite(val) && val > 0) { AppState.price = round2(val); saveState(); renderCheckoutSummary(); }
+          else e.target.value = AppState.price;
+        });
+        document.getElementById('ticket-search').addEventListener('input', debounce(function (e) {
+          currentSearch = e.target.value; renderTicketGrid();
+        }, 120));
+        document.getElementById('btn-reset-ticket-filters').addEventListener('click', resetTicketFilters);
+        document.querySelectorAll('.filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentFilter = btn.getAttribute('data-filter');
+            document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('is-active'); });
+            btn.classList.add('is-active');
+            renderTicketGrid();
+          });
+        });
+        document.getElementById('btn-random-ticket').addEventListener('click', function () {
+          const soldMap = getSoldMap();
+          const pool = [];
+          for (let i = 1; i <= TOTAL_TICKETS; i++) { if (!soldMap.has(i) && !selectedTickets.has(i)) pool.push(i); }
+          if (pool.length === 0) { showToast('Sin boletos disponibles.'); return; }
+          const pick = pool[cryptoRandomInt(pool.length)];
+          selectedTickets.add(pick); renderTicketGrid(); renderCheckoutSummary();
+          showToast('Boleto #' + formatTicket(pick) + ' agregado.');
+        });
+        document.getElementById('btn-clear-selection').addEventListener('click', function () {
+          selectedTickets.clear(); renderTicketGrid(); renderCheckoutSummary();
+        });
+
+        document.getElementById('purchase-form').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          if (isSubmitting) return;
+
+          const errorBox = document.getElementById('form-error');
+          const statusEl = document.getElementById('email-send-status');
+          const submitBtn = document.getElementById('btn-confirm-purchase');
+          errorBox.classList.add('hidden');
+          statusEl.classList.add('hidden');
+
+          const tickets = Array.from(selectedTickets).sort(function (a, b) { return a - b; });
+          const name = document.getElementById('buyer-name').value.trim();
+          const phone = document.getElementById('buyer-phone').value.trim();
+          const email = document.getElementById('buyer-email').value.trim();
+          const notes = document.getElementById('buyer-notes').value.trim();
+
+          if (tickets.length === 0) { errorBox.textContent = 'Selecciona al menos un boleto.'; errorBox.classList.remove('hidden'); return; }
+          if (name.length < 3 || phone.length < 8 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errorBox.textContent = 'Verifica nombre, teléfono y correo electrónico.'; errorBox.classList.remove('hidden'); return;
+          }
+
+          const soldMap = getSoldMap();
+          const conflict = tickets.find(function (t) { return soldMap.has(t); });
+          if (conflict) {
+            selectedTickets.delete(conflict);
+            renderTicketGrid(); renderCheckoutSummary();
+            errorBox.textContent = 'El boleto #' + formatTicket(conflict) + ' ya fue registrado.';
+            errorBox.classList.remove('hidden');
+            return;
+          }
+
+          isSubmitting = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Guardando y enviando...';
+
+          try {
+            const sale = {
+              folio: generateFolio(),
+              tickets: tickets,
+              name: name,
+              phone: phone,
+              email: email,
+              notes: notes,
+              total: round2(tickets.length * AppState.price),
+              timestamp: new Date().toISOString(),
+              emailStatus: 'pendiente'
+            };
+
+            AppState.sales.push(sale);
+            saveState();
+
+            const emailRes = await sendSaleEmail(sale);
+            sale.emailStatus = emailRes.ok ? 'enviado' : 'respaldo_local';
+            saveState();
+
+            selectedTickets.clear();
+            e.target.reset();
+
+            statusEl.style.cssText = 'margin:0;font-size:0.7rem;text-align:center;border-radius:0.5rem;padding:0.5rem;' +
+              (emailRes.ok ? 'background:var(--ok-soft);color:var(--ok);' : 'background:var(--accent-soft);color:var(--ink);');
+            statusEl.textContent = emailRes.msg;
+            statusEl.classList.remove('hidden');
+
+            renderAll();
+            showReceiptModal(sale, emailRes);
+            showToast(emailRes.ok ? 'Guardado y enviado por correo.' : 'Guardado en el celular.');
+          } finally {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Guardar y Enviar a ' + ADMIN_EMAIL;
+          }
+        });
+
+        function closeReceipt() { const m = document.getElementById('receipt-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+        document.getElementById('btn-close-receipt').addEventListener('click', closeReceipt);
+        document.getElementById('btn-done-receipt').addEventListener('click', closeReceipt);
+        document.getElementById('btn-share-receipt').addEventListener('click', shareOrCopyReceipt);
+        document.getElementById('btn-print-receipt').addEventListener('click', function () { window.print(); });
+        document.getElementById('btn-print-results').addEventListener('click', function () { window.print(); });
+        document.getElementById('btn-undo-sale').addEventListener('click', undoLastSale);
+        document.getElementById('btn-backup-json').addEventListener('click', exportJSONBackup);
+        document.getElementById('btn-import-json').addEventListener('click', function () { document.getElementById('input-import-file').click(); });
+        document.getElementById('input-import-file').addEventListener('change', function (e) {
+          handleImportJSON(e.target.files && e.target.files[0]);
+          e.target.value = '';
+        });
+        document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+        document.getElementById('btn-copy-diag').addEventListener('click', copyDiagnostics);
+        document.getElementById('btn-dismiss-error').addEventListener('click', function () {
+          document.getElementById('global-error-banner').classList.add('hidden');
+        });
+        document.getElementById('btn-reset-data').addEventListener('click', function () {
+          openConfirmModal('Reiniciar datos', 'Se eliminarán todos los boletos vendidos y resultados.', function () {
+            AppState = defaultState(); selectedTickets.clear(); saveState();
+            document.getElementById('winner-banner').classList.add('hidden'); renderAll();
+          });
+        });
+        document.getElementById('btn-confirm-cancel').addEventListener('click', closeConfirmModal);
+        document.getElementById('btn-confirm-ok').addEventListener('click', function () {
+          if (typeof pendingConfirmCallback === 'function') pendingConfirmCallback();
+          closeConfirmModal();
+        });
+        document.getElementById('exclude-winners-checkbox').addEventListener('change', drawWheel);
+        document.getElementById('btn-spin-wheel').addEventListener('click', spinWheel);
+
+        document.getElementById('btn-open-palette').addEventListener('click', openPalette);
+        document.getElementById('btn-close-palette').addEventListener('click', closePalette);
+        document.getElementById('palette-input').addEventListener('input', function (e) { renderPalette(e.target.value); });
+        document.getElementById('palette-modal').addEventListener('click', function (e) { if (e.target.id === 'palette-modal') closePalette(); });
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
+          else if (e.key === 'Escape') { closePalette(); closeConfirmModal(); closeReceipt(); }
+        });
+        window.addEventListener('online', updateNetworkPill);
+        window.addEventListener('offline', updateNetworkPill);
+        window.addEventListener('resize', resizeWheelCanvas);
+        function cleanupTimers() {
+          if (countdownTimer) clearInterval(countdownTimer);
+          if (toastTimer) clearTimeout(toastTimer);
+        }
+        window.addEventListener('pagehide', cleanupTimers);
+        window.addEventListener('beforeunload', cleanupTimers);
+      }
+
+      updateNetworkPill();
+      updateCountdown();
+      countdownTimer = setInterval(updateCountdown, 1000);
+      renderAll();
+      resizeWheelCanvas();
+      initEvents();
+      initScrollSpy();
+    })();
+  </script>
+</body>
+</html>
